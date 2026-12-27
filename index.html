@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پورتال جامع کافی‌نت اندیشه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #f87171;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #16a34a;
+      --danger: #dc2626;
+      --border: rgba(15, 23, 42, 0.12);
+    }
+    * {
+      box-sizing: border-box;
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.2s, color 0.2s;
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .brand small {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    input, select, textarea, button {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    button:hover { opacity: 0.92; }
+    button:active { transform: scale(0.98); }
+    button.primary {
+      background: var(--accent);
+      color: #06121e;
+      border: none;
+    }
+    button.success {
+      background: var(--accent-2);
+      color: #052e16;
+      border: none;
+    }
+    button.danger-outline {
+      background: transparent;
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+    .container {
+      max-width: 1280px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+    .cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-btn {
+      background: var(--surface);
+      padding: 8px 14px;
+    }
+    .cat-btn.active {
+      background: var(--accent);
+      color: #06121e;
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+    .card small {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .del-btn {
+      background: transparent;
+      color: var(--danger);
+      border: none;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+    }
+    .panel {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .add-form {
+      display: grid;
+      gap: 10px;
+    }
+    .backup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 16px;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>کافی‌نت اندیشه — پنل جامع</h1>
+      <small id="clock"></small>
+    </div>
+    <div class="controls">
+      <input id="search" type="search" placeholder="جستجوی سامانه..." />
+      <button id="resetBtn" class="danger-outline" title="بازنشانی لیست سایت‌ها به حالت پیش‌فرض">بازنشانی لیست</button>
+      <button id="themeToggle">تغییر تم</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="cats" id="cats"></div>
+    <section class="grid" id="grid"></section>
+
+    <section class="panel">
+      <form class="add-form" id="addForm">
+        <h3 style="margin:0">افزودن لینک دلخواه</h3>
+        <input id="siteTitle" placeholder="عنوان سامانه" required />
+        <input id="siteUrl" type="url" placeholder="https://example.ir" required />
+        <select id="siteCat">
+          <option value="دولت و مالیات">دولت و مالیات</option>
+          <option value="مدارس و دانشگاه">مدارس و دانشگاه</option>
+          <option value="خودرو و راهور">خودرو و راهور</option>
+          <option value="وام و تسهیلات">وام و تسهیلات</option>
+          <option value="استعلام و بانکی">استعلام و بانکی</option>
+          <option value="بیمه و ایثارگران">بیمه و ایثارگران</option>
+          <option value="ثبت اسناد و مسکن">ثبت اسناد و مسکن</option>
+        </select>
+        <button class="primary" type="submit">ذخیره در مرورگر</button>
+      </form>
+
+      <div>
+        <h3 style="margin:0 0 8px">یادداشت سریع و کد رهگیری</h3>
+        <textarea id="notes" placeholder="کد رهگیری، نوبت مراجعین یا کارهای چاپ را اینجا بنویسید..."></textarea>
+        <div class="backup-bar">
+          <button type="button" class="success" id="exportBtn">دانلود فایل بکاپ (لینک‌ها و یادداشت)</button>
+          <button type="button" id="importBtn">بازیابی از بکاپ</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    کافی‌نت اندیشه | تماس: 09352113455 | تلگرام، ایتا، روبیکا و بله: @cafenet_andishe
+  </footer>
+
+  <script>
+    const defaultSites = [
+      // دولت و مالیات
+      { title: "پنجره واحد خدمات دولت", url: "https://my.gov.ir", cat: "دولت و مالیات" },
+      { title: "سازمان امور مالیاتی", url: "https://my.tax.gov.ir", cat: "دولت و مالیات" },
+      { title: "درگاه ملی مجوزها", url: "https://mojavez.ir", cat: "دولت و مالیات" },
+      { title: "سامانه جامع تجارت", url: "https://ntsw.ir", cat: "دولت و مالیات" },
+
+      // مدارس و دانشگاه
+      { title: "پنجره واحد آموزش و پرورش (مای‌مدیو)", url: "https://my.medu.ir", cat: "مدارس و دانشگاه" },
+      { title: "ثبت سفارش کتاب درسی", url: "https://irtextbook.ir", cat: "مدارس و دانشگاه" },
+      { title: "سامانه سیدا", url: "https://sida.medu.ir", cat: "مدارس و دانشگاه" },
+      { title: "پاداد / ثبت‌نام مدارس", url: "https://pada.medu.ir", cat: "مدارس و دانشگاه" },
+      { title: "ثبت‌نام کنکور و سنجش", url: "https://my.sanjesh.org", cat: "مدارس و دانشگاه" },
+      { title: "سامانه جامع آموزش عالی (سجاد)", url: "https://portal.saorg.ir", cat: "مدارس و دانشگاه" },
+
+      // خودرو و راهور (نوبت‌دهی تعویض پلاک از روی سخا)
+      { title: "سخا / نوبت‌دهی تعویض پلاک و خدمات راهور", url: "https://sakha.epolice.ir", cat: "خودرو و راهور" },
+      { title: "سامانه یکپارچه فروش خودرو", url: "https://esalecar.ir", cat: "خودرو و راهور" },
+      { title: "استعلام و پرداخت عوارض آزادراهی (آنی‌رو)", url: "https://aaniro.ir", cat: "خودرو و راهور" },
+      { title: "استعلام خلافی و کارت سوخت (پلیس من)", url: "https://police-man.ir", cat: "خودرو و راهور" },
+
+      // وام و تسهیلات
+      { title: "ثبت‌نام وام ازدواج", url: "https://ve.cbi.ir", cat: "وام و تسهیلات" },
+      { title: "ثبت‌نام وام فرزندآوری", url: "https://ve.cbi.ir/TasRequest.aspx", cat: "وام و تسهیلات" },
+      { title: "نهضت ملی مسکن (تم)", url: "https://saman.mrud.ir", cat: "وام و تسهیلات" },
+      { title: "سامانه دریافت وام ودیعه مسکن", url: "https://saman.mrud.ir", cat: "وام و تسهیلات" },
+      { title: "وام اشتغال و کارآفرینی (تک)", url: "https://tak.mcls.gov.ir", cat: "وام و تسهیلات" },
+
+      // استعلام و بانکی
+      { title: "اعتبارسنجی بانکی", url: "https://etebarito.ir", cat: "استعلام و بانکی" },
+      { title: "استعلام وضعیت چک صیادی (بانک مرکزی)", url: "https://cbi.ir", cat: "استعلام و بانکی" },
+      { title: "استعلام سیم‌کارت‌های به نام (همه‌جا)", url: "https://mobilecount.cra.ir", cat: "استعلام و بانکی" },
+      { title: "استعلام وضعیت یارانه (حمایت)", url: "https://hemayat.mcls.gov.ir", cat: "استعلام و بانکی" },
+      { title: "کد پستی و نشانی استاندارد (گنف)", url: "https://gnaf.post.ir", cat: "استعلام و بانکی" },
+
+      // بیمه و ایثارگران
+      { title: "خدمات غیرحضوری تأمین اجتماعی", url: "https://eservicedc.tamin.ir", cat: "بیمه و ایثارگران" },
+      { title: "ایثار من", url: "https://isaar.ir", cat: "بیمه و ایثارگران" },
+      { title: "بیمه سلامت ایرانیان", url: "https://bimehsalamatiranian.ir", cat: "بیمه و ایثارگران" },
+
+      // ثبت اسناد و مسکن
+      { title: "سازمان ثبت اسناد و املاک", url: "https://ssaa.ir", cat: "ثبت اسناد و مسکن" },
+      { title: "سامانه خودنویس (قولنامه رایگان)", url: "https://khodnevis.mrud.ir", cat: "ثبت اسناد و مسکن" },
+      { title: "ثبت‌نام سامانه املاک و اسکان", url: "https://amlak.mrud.ir", cat: "ثبت اسناد و مسکن" }
+    ];
+
+    const STORAGE_KEY = "andishe_sites_v3";
+    const NOTE_KEY = "andishe_notes_v1";
+    const THEME_KEY = "andishe_theme_v1";
+
+    let sites = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [...defaultSites];
+    let activeCat = "همه";
+
+    const categories = [
+      "همه",
+      "دولت و مالیات",
+      "مدارس و دانشگاه",
+      "خودرو و راهور",
+      "وام و تسهیلات",
+      "استعلام و بانکی",
+      "بیمه و ایثارگران",
+      "ثبت اسناد و مسکن"
+    ];
+
+    const catsEl = document.getElementById("cats");
+    const gridEl = document.getElementById("grid");
+    const searchEl = document.getElementById("search");
+    const notesEl = document.getElementById("notes");
+
+    if (localStorage.getItem(THEME_KEY) === "light") document.body.classList.add("light");
+    notesEl.value = localStorage.getItem(NOTE_KEY) || "";
+
+    function saveSites() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sites));
+    }
+
+    function renderCats() {
+      catsEl.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "cat-btn" + (cat === activeCat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => { activeCat = cat; renderCats(); renderGrid(); };
+        catsEl.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = sites.filter(s =>
+        (activeCat === "همه" || s.cat === activeCat) &&
+        (!q || s.title.toLowerCase().includes(q) || s.url.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q))
+      );
+      gridEl.innerHTML = "";
+      filtered.forEach((s) => {
+        const realIdx = sites.indexOf(s);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.title}</a>
+            <div><small>${s.cat}</small></div>
+          </div>
+          <div class="card-actions">
+            <small>${s.url.replace(/^https?:\/\//, "").split("/")[0]}</small>
+            <button class="del-btn" data-idx="${realIdx}">حذف</button>
+          </div>
+        `;
+        card.querySelector(".del-btn").onclick = () => {
+          sites.splice(realIdx, 1);
+          saveSites();
+          renderGrid();
+        };
+        gridEl.appendChild(card);
+      });
+    }
+
+    document.getElementById("addForm").onsubmit = (e) => {
+      e.preventDefault();
+      const title = document.getElementById("siteTitle").value.trim();
+      const url = document.getElementById("siteUrl").value.trim();
+      const cat = document.getElementById("siteCat").value;
+      if (!title || !url) return;
+      sites.unshift({ title, url, cat });
+      saveSites();
+      renderGrid();
+      e.target.reset();
+    };
+
+    document.getElementById("resetBtn").onclick = () => {
+      if (confirm("آیا مطمئن هستید که می‌خواهید لیست سامانه‌ها را به حالت پیش‌فرض برگردانید؟")) {
+        sites = [...defaultSites];
+        saveSites();
+        activeCat = "همه";
+        renderCats();
+        renderGrid();
+      }
+    };
+
+    document.getElementById("exportBtn").onclick = () => {
+      const backup = { sites, notes: notesEl.value };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "cafenet-andishe-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    const importFile = document.getElementById("importFile");
+    document.getElementById("importBtn").onclick = () => importFile.click();
+    importFile.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data.sites)) {
+            sites = data.sites;
+            saveSites();
+          }
+          if (typeof data.notes === "string") {
+            notesEl.value = data.notes;
+            localStorage.setItem(NOTE_KEY, data.notes);
+          }
+          renderGrid();
+          alert("بکاپ با موفقیت بازیابی شد.");
+        } catch {
+          alert("فایل انتخاب‌شده معتبر نیست.");
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    searchEl.oninput = renderGrid;
+    notesEl.oninput = () => localStorage.setItem(NOTE_KEY, notesEl.value);
+    document.getElementById("themeToggle").onclick = () => {
+      document.body.classList.toggle("light");
+      localStorage.setItem(THEME_KEY, document.body.classList.contains("light") ? "light" : "dark");
+    };
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent =
+        now.toLocaleDateString("fa-IR", { weekday: "long", year: "numeric", month: "long", day: "numeric" }) +
+        " — " +
+        now.toLocaleTimeString("fa-IR");
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    renderCats();
+    renderGrid();
+  </script>
+</body>
+</html>
